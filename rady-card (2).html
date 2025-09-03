@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CHAN RADY – Contact Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-top:#f6fbff;
+      --bg-bottom:#a6c8ff;
+      --panel:#8fb3f1;
+      --panel-dark:#82a9ea;
+      --white:#ffffff;
+      --black:#0b0d10;
+      --accent:#2a79ff;
+      --accent-dark:#1e6aeb;
+      --shadow: 0 10px 30px rgba(0,0,0,.2);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        /* soft gradient sky */
+        linear-gradient(180deg, var(--bg-top) 0%, #d7e9ff 35%, #c5ddff 55%, var(--bg-bottom) 100%);
+      font-family: "Noto Sans Khmer", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* topo-line illusion */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background:
+        radial-gradient(160% 130% at -20% -10%, transparent 30%, rgba(0,0,0,.04) 31% 33%, transparent 34% 38%, rgba(0,0,0,.04) 39% 41%, transparent 42% 46%, rgba(0,0,0,.04) 47% 49%, transparent 50%),
+        radial-gradient(170% 140% at 120% 10%, transparent 40%, rgba(0,0,0,.04) 41% 43%, transparent 44% 48%, rgba(0,0,0,.04) 49% 51%, transparent 52% 56%, rgba(0,0,0,.04) 57% 59%, transparent 60%);
+      mix-blend-mode:multiply;
+    }
+
+    .card{
+      width:min(420px, 92vw);
+      background: transparent;
+      padding: 28px 24px 36px;
+      position:relative;
+    }
+
+    /* profile circle */
+    .avatar-wrap{
+      width: 80%;
+      max-width: 360px;
+      aspect-ratio:1/1;
+      margin: 0 auto 10px;
+      border: 12px solid var(--black);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--white);
+      box-shadow: var(--shadow);
+    }
+    .avatar{
+      width: 96%;
+      height: 96%;
+      border-radius:50%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* name */
+    .name{
+      text-align:center;
+      font-family:"Bebas Neue", system-ui, sans-serif;
+      font-size: clamp(38px, 9vw, 52px);
+      letter-spacing: 2px;
+      color: var(--black);
+      margin: 6px 0 14px;
+      text-transform:uppercase;
+    }
+
+    /* info panel */
+    .panel{
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-dark) 100%);
+      border-radius: 26px;
+      padding: 26px 20px 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(0,0,0,.08);
+    }
+
+    .kh-text{
+      font-size: clamp(18px, 4.1vw, 22px);
+      line-height: 1.55;
+      color:#061021;
+      font-weight:600;
+      text-align: left;
+      margin: 2px 4px 18px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      width:100%;
+      border:none;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight:800;
+      color:#f7fbff;
+      background: linear-gradient(180deg, #66a7ff 0%, #3c86ff 100%);
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.15), 0 6px 18px rgba(12,74,179,.35);
+      cursor:pointer;
+      transition: transform .05s ease, filter .2s ease;
+      letter-spacing:1px;
+    }
+    .btn:active{ transform: translateY(1px) }
+    .btn + .btn{ margin-top:16px }
+
+    .btn .icon{
+      flex:0 0 40px;
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:#2c90ff;
+      display:grid;
+      place-items:center;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.2);
+    }
+    .btn .label{
+      display:inline-block;
+      transform: translateY(1px);
+    }
+
+    /* tiny underline accent under first button like screenshot */
+    .btn-underline{
+      width: 25%;
+      height: 4px;
+      border-radius:3px;
+      background:#0a2d62;
+      opacity:.9;
+      margin: 10px 0 6px 56px;
+    }
+
+    /* small footer spacing */
+    .spacer{ height:8px }
+
+    /* inline SVGs sizing */
+    svg{display:block}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar-wrap">
+      <!-- Put your portrait as headshot.jpg in the same folder -->
+      <img class="avatar" src="321.jpg" alt="Portrait of Chan Rady">
+    </div>
+
+    <h1 class="name">CHAN RADY</h1>
+
+    <section class="panel">
+      <p class="kh-text">
+        គេហទំព័រសម្រាប់ទំនាក់ទំនង រាល់ការទំនាក់ទំនងចាំបាច់អ្នកអាចចុចតំណភ្ជាប់នៅខាងក្រោម
+      </p>
+
+      <button class="btn" onclick="window.location.href='tel:+885975142008'">
+        <span class="icon" aria-hidden="true">
+          <!-- phone icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.6 2.5A2 2 0 0 1 8.9 1l2.1.6c.9.3 1.6 1.1 1.7 2l.1 2.1a2 2 0 0 1-.6 1.6l-1 1c.9 1.8 2.3 3.2 4.1 4.1l1-1c.4-.4 1-.6 1.6-.6l2.1.1a2.5 2.5 0 0 1 2 1.7l.6 2.1a2 2 0 0 1-1.5 2.3l-1.9.5c-1.1.3-2.2.1-3.1-.5-3.9-2.3-7-5.4-9.3-9.3-.6-.9-.8-2-.5-3.1l.5-1.9z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="label">+885975142008</span>
+      </button>
+      <div class="btn-underline"></div>
+
+      <button class="btn" onclick="window.location.href='https://t.me/RADY0000'">
+        <span class="icon" aria-hidden="true">
+          <!-- Telegram icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.1 15.6l-.3 4.1c.4 0 .6-.2.8-.4l1.9-1.8 3.9 2.9c.7.4 1.2.2 1.4-.7l2.6-12.3v-.1c.2-.9-.3-1.3-1-1.1L3 10.2c-.9.3-.9.8-.2 1l4 1.2 9.2-5.8c.4-.3.7-.1.4.1l-7.3 6.9z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="label">RADY0000</span>
+      </button>
+
+      <div class="spacer"></div>
+    </section>
+  </main>
+</body>
+</html>
